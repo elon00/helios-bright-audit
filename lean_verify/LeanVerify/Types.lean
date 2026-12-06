@@ -1,12 +1,9 @@
+-- Grounded in helios-bright-audit (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def helios_bright_auditUnitCostWei : Nat := 100000
+def helios_bright_auditMaxCap : Nat := 10000
+def helios_bright_auditDecimals : Nat := 18
+inductive HeliosBrightAuditErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
